@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: consortiumiq-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - {key: NODE_VERSION, value: 20}
+      - {key: JWT_SECRET, generateValue: true}
+      - {key: MIN_GROUP_SIZE, value: 10}
+      - {key: MIN_PARTICIPATING_ORGS, value: 2}
